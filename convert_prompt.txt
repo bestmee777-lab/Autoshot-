@@ -1,0 +1,32 @@
+Convert this Autoshot Android Studio project into a polished, working Android app (APK) ready for user testing.
+
+Project summary:
+- Name: Autoshot
+- Language: Kotlin
+- Features: floating overlay button (SYSTEM_ALERT_WINDOW), MediaProjection screen capture, AccessibilityService to auto-scroll, foreground capture service that repeatedly captures screenshots and saves to Pictures/Autoshot, basic UI to enable overlay and open accessibility settings.
+
+Tasks for the AI/developer to perform to convert into a working app:
+1. Open the project in Android Studio, sync Gradle.
+2. Resolve any Gradle/Kotlin versions if necessary to match the current Android Studio environment.
+3. Build and run on a physical Android device (emulator may not support MediaProjection fully).
+4. Test flow:
+   - Open app, grant draw-over permission.
+   - Enable the Autoshot Accessibility Service in Settings > Accessibility.
+   - Return to any app (e.g., Chrome), tap the floating button.
+   - When prompted, grant screen capture permission.
+   - Confirm that the overlay button triggers capture, the Accessibility service performs swipes, and multiple screenshots are saved to device gallery.
+5. If capture stops prematurely or duplicates appear, tune timing (delays between scroll and capture) in `CaptureService`.
+6. Improve robustness:
+   - Add runtime checks and friendly dialogs when Accessibility or projection permissions are missing.
+   - Implement better end-of-scroll detection (pixel-based overlap detection or use of window content height if accessible).
+   - Handle Android 11+ scoped storage specifics if necessary for gallery visibility.
+7. Add a privacy policy string resource and in-app explanation about why accessibility and screen recording permissions are required.
+8. Optimize memory/network usage, and sign the APK for release if requested.
+
+Build instructions:
+- Use Build -> Build Bundle(s) / APK(s) -> Build APK(s) in Android Studio.
+- Or use Gradle: ./gradlew assembleDebug to generate debug APK at app/build/outputs/apk/debug/app-debug.apk
+
+Notes for QA/testers:
+- Test on multiple Android versions (Android 9+ recommended). Some OEMs may have additional restrictions on overlays or accessibility.
+
